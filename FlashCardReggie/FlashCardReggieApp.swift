@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct FlashCardReggieApp: App {
+    // This is my view model
+    @StateObject private var store = DeckStore()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack{
+                
+                // This is my view
+                DeckListView()
+            }
+            .environmentObject(store)
         }
     }
 }
