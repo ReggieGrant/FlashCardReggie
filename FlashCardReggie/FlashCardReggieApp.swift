@@ -14,11 +14,7 @@ struct FlashCardReggieApp: App {
     
     var body: some Scene {
         WindowGroup {
-            NavigationStack{
-                
-                // This is my view
-                DeckListView()
-            }
+            ContentView()
             .environmentObject(store)
         }
     }

@@ -11,6 +11,7 @@ struct DeckListView:View {
     
     @EnvironmentObject var store: DeckStore
     @AppStorage("CardsPerSession") var cardsPerSession: Int = 5
+    @State private var showingAddDeck = false
     
     var body: some View {
        
@@ -22,7 +23,7 @@ struct DeckListView:View {
                 
                 ForEach(store.decks){ deck in
                     NavigationLink{
-                        // Here goes the info or detail view for this specific deck
+                        DeckDetailView(deckID: deck.id)
                     } label:{
                         VStack{
                             Text(deck.name)
@@ -41,11 +42,20 @@ struct DeckListView:View {
                             Image(systemName:"gear")
                         }
                     }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showingAddDeck = true
+                        } label: {
+                            Image(systemName: "plus")
+                        }
+                    }
+                }
+                .sheet(isPresented: $showingAddDeck) {
+                    AddDeckView()
                 }
         }
         
     }
-
 
 
 
